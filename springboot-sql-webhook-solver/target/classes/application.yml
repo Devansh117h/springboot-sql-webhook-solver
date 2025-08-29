@@ -1,0 +1,29 @@
+app:
+  candidate:
+    name: "John Doe"
+    regNo: "REG12347"   # change here
+    email: "john@example.com"
+  # If the server expects "Bearer <token>" set this true. If it expects raw token, set false.
+  auth:
+    useBearerPrefix: true
+
+remote:
+  baseUrl: "https://bfhldevapigw.healthrx.co.in/hiring"
+  # full endpoints are derived from baseUrl
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:solutions;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  sql:
+    init:
+      mode: always
+logging:
+  level:
+    root: INFO
+    org.springframework.web.reactive.function.client: INFO
